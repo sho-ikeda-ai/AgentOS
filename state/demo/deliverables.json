@@ -1,0 +1,16 @@
+[
+  {
+    "id": "work-001",
+    "title": "AgentOS demo dashboard",
+    "owner": "design",
+    "status": "done",
+    "completed_at": "2026-07-07T09:30:00Z"
+  },
+  {
+    "id": "work-002",
+    "title": "Guarded Codex delegation adapter",
+    "owner": "codex",
+    "status": "ready",
+    "completed_at": "2026-07-07T09:35:00Z"
+  }
+]

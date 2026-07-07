@@ -1,0 +1,16 @@
+[
+  {
+    "id": "learn-001",
+    "agent_id": "learning-loop",
+    "title": "Shared Memory",
+    "summary": "Reusable corrections should be stored once and made visible to the whole agent team.",
+    "created_at": "2026-07-07T09:20:00Z"
+  },
+  {
+    "id": "learn-002",
+    "agent_id": "codex",
+    "title": "Guarded Delegation",
+    "summary": "Child agents should receive a safety contract and blocked actions should stop before execution.",
+    "created_at": "2026-07-07T09:25:00Z"
+  }
+]

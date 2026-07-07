@@ -1,0 +1,59 @@
+{
+  "staff": [
+    {
+      "id": "command-center",
+      "name": "Command Center",
+      "role": "Orchestrator",
+      "mode": "resident",
+      "type": "Resident",
+      "schedule": "Daily brief at 09:00",
+      "avatar": "avatars/command-center.svg",
+      "accent": "#0f172a",
+      "status": "Reviewing the team dashboard and routing new requests."
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "role": "Implementation and verification",
+      "mode": "ondemand",
+      "type": "On-demand",
+      "schedule": "On request",
+      "avatar": "avatars/codex.svg",
+      "accent": "#111827",
+      "status": "Waiting for implementation or verification work."
+    },
+    {
+      "id": "research",
+      "name": "Research",
+      "role": "Evidence-backed research",
+      "mode": "ondemand",
+      "type": "On-demand",
+      "schedule": "On request",
+      "avatar": "avatars/research.svg",
+      "accent": "#0369a1",
+      "status": "Ready to turn sources into concise briefs."
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "role": "UI and artifact review",
+      "mode": "ondemand",
+      "type": "On-demand",
+      "schedule": "On request",
+      "avatar": "avatars/design.svg",
+      "accent": "#be185d",
+      "status": "Ready to review dashboard and document usability."
+    },
+    {
+      "id": "learning-loop",
+      "name": "Learning Loop",
+      "role": "Shared learning and memory",
+      "mode": "scheduled",
+      "type": "Scheduled",
+      "schedule": "Daily review at 17:00",
+      "avatar": "avatars/learning-loop.svg",
+      "accent": "#4f46e5",
+      "status": "Collecting reusable lessons across agents."
+    }
+  ]
+}

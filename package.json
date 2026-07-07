@@ -1,0 +1,16 @@
+{
+  "name": "agentos",
+  "version": "0.1.0-dev",
+  "private": true,
+  "description": "AgentOS: a local-first dashboard and delegation harness for personal AI agent teams.",
+  "type": "commonjs",
+  "scripts": {
+    "build:data": "node scripts/build-dashboard-data.js",
+    "serve": "node dashboard/bridge/server.js",
+    "test": "node --test tests/*.test.js",
+    "audit:public": "node scripts/public-release-audit.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

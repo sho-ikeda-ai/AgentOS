@@ -1,0 +1,26 @@
+[
+  {
+    "id": "msg-001",
+    "from": "command-center",
+    "to": "codex",
+    "type": "request",
+    "subject": "Run the dashboard smoke test",
+    "created_at": "2026-07-07T09:00:00Z"
+  },
+  {
+    "id": "msg-002",
+    "from": "design",
+    "to": "command-center",
+    "type": "review",
+    "subject": "Staff cards should stay readable as the roster grows",
+    "created_at": "2026-07-07T09:10:00Z"
+  },
+  {
+    "id": "msg-003",
+    "from": "learning-loop",
+    "to": "all",
+    "type": "learning",
+    "subject": "Reusable lessons must be shared across entry points",
+    "created_at": "2026-07-07T09:20:00Z"
+  }
+]

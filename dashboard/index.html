@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>AgentOS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --line: #dbe3ee;
+      --text: #111827;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --soft: #eff6ff;
+      --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 21px;
+    }
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: #0f172a;
+      font-weight: 900;
+    }
+    .status-line {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    main {
+      height: calc(100vh - 64px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 18px;
+      padding: 18px;
+    }
+    .staff-area {
+      min-width: 0;
+      overflow: auto;
+      padding-right: 2px;
+    }
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+      align-content: start;
+    }
+    .agent-card {
+      min-height: 244px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 12px;
+    }
+    .agent-top {
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #eef2ff;
+      object-fit: cover;
+    }
+    .agent-name {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+    .agent-role {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .agent-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      font-size: 11px;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 3px 7px;
+    }
+    .bubble {
+      min-height: 104px;
+      max-height: 126px;
+      overflow: auto;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .bubble:hover {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+    aside {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+    }
+    .panel {
+      min-height: 0;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    .panel h2 {
+      margin: 0;
+      padding: 14px 16px;
+      font-size: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+    .list {
+      overflow: auto;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+    .row {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 9px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .row strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+    .chat {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: min(420px, calc(100vw - 40px));
+      height: min(560px, calc(100vh - 100px));
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 22px 70px rgba(15, 23, 42, .18);
+      display: none;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+      z-index: 20;
+    }
+    .chat.open { display: grid; }
+    .chat-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+    .chat-head button, .chat-form button {
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: white;
+      padding: 9px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chat-head button {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .chat-log {
+      overflow: auto;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      background: #f8fafc;
+    }
+    .msg {
+      max-width: 88%;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    .msg.user {
+      justify-self: end;
+      background: #2563eb;
+      color: white;
+    }
+    .msg.assistant {
+      justify-self: start;
+      background: white;
+      border: 1px solid var(--line);
+    }
+    .chat-form {
+      padding: 10px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .chat-form input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      font: inherit;
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; height: auto; }
+      aside { grid-template-rows: auto auto; }
+      .panel { min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="mark">A</div><div>AgentOS</div></div>
+    <div class="status-line" id="statusLine">Loading demo data...</div>
+  </header>
+
+  <main>
+    <section class="staff-area">
+      <div class="staff-grid" id="staffGrid"></div>
+    </section>
+
+    <aside>
+      <section class="panel">
+        <h2>Mailbox</h2>
+        <div class="list" id="mailboxList"></div>
+      </section>
+      <section class="panel">
+        <h2>Learning and Deliverables</h2>
+        <div class="list" id="learningList"></div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="chat" id="chatPanel" aria-live="polite">
+    <div class="chat-head">
+      <span id="chatTitle">Agent</span>
+      <button id="chatClose" type="button">Close</button>
+    </div>
+    <div class="chat-log" id="chatLog"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" autocomplete="off" placeholder="Message this agent">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <script src="data.js"></script>
+  <script>
+    const data = window.AGENTOS_DATA || { staff: [], mailbox: [], learning: [], deliverables: [], counts: {} };
+    const staffGrid = document.getElementById("staffGrid");
+    const mailboxList = document.getElementById("mailboxList");
+    const learningList = document.getElementById("learningList");
+    const statusLine = document.getElementById("statusLine");
+    const chat = {
+      panel: document.getElementById("chatPanel"),
+      title: document.getElementById("chatTitle"),
+      log: document.getElementById("chatLog"),
+      form: document.getElementById("chatForm"),
+      input: document.getElementById("chatInput"),
+      close: document.getElementById("chatClose"),
+      agent: null,
+      messages: []
+    };
+
+    function esc(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function renderStaff() {
+      staffGrid.innerHTML = data.staff.map((agent) => `
+        <article class="agent-card" style="--agent:${esc(agent.accent || "#2563eb")}">
+          <div class="agent-top">
+            <img class="avatar" src="${esc(agent.avatar || "avatars/command-center.svg")}" alt="">
+            <div>
+              <div class="agent-name">${esc(agent.name)}</div>
+              <div class="agent-role">${esc(agent.role)}</div>
+              <div class="agent-meta">
+                <span class="pill">${esc(agent.type || agent.mode)}</span>
+                <span class="pill">${esc(agent.schedule || "On request")}</span>
+              </div>
+            </div>
+          </div>
+          <div class="bubble" data-agent-id="${esc(agent.id)}">${esc(agent.status || "Waiting for instructions.")}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderMailbox() {
+      mailboxList.innerHTML = data.mailbox.map((item) => `
+        <div class="row">
+          <strong>${esc(item.subject)}</strong>
+          ${esc(item.from)} -> ${esc(item.to)} · ${esc(item.type)}
+        </div>
+      `).join("");
+    }
+
+    function renderLearning() {
+      const rows = [];
+      for (const item of data.learning) {
+        rows.push(`<div class="row"><strong>${esc(item.title)}</strong>${esc(item.summary)}</div>`);
+      }
+      for (const item of data.deliverables) {
+        rows.push(`<div class="row"><strong>${esc(item.title)}</strong>${esc(item.status)} · owner: ${esc(item.owner)}</div>`);
+      }
+      learningList.innerHTML = rows.join("");
+    }
+
+    function renderStatus() {
+      const counts = data.counts || {};
+      statusLine.textContent = `${counts.staff || 0} agents · ${counts.mailbox || 0} mailbox events · ${counts.learning || 0} learning notes`;
+    }
+
+    function openChat(agent) {
+      chat.agent = agent;
+      chat.messages = [];
+      chat.title.textContent = agent.name;
+      chat.log.innerHTML = `<div class="msg assistant">${esc(agent.status || "Ready.")}</div>`;
+      chat.panel.classList.add("open");
+      chat.input.focus();
+    }
+
+    function appendMessage(role, content) {
+      chat.messages.push({ role, content });
+      const div = document.createElement("div");
+      div.className = "msg " + (role === "user" ? "user" : "assistant");
+      div.textContent = content;
+      chat.log.appendChild(div);
+      chat.log.scrollTop = chat.log.scrollHeight;
+    }
+
+    staffGrid.addEventListener("click", (event) => {
+      const bubble = event.target.closest(".bubble");
+      if (!bubble) return;
+      const agent = data.staff.find((item) => item.id === bubble.dataset.agentId);
+      if (agent) openChat(agent);
+    });
+
+    chat.close.addEventListener("click", () => chat.panel.classList.remove("open"));
+    chat.form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const text = chat.input.value.trim();
+      if (!text || !chat.agent) return;
+      chat.input.value = "";
+      appendMessage("user", text);
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ agentId: chat.agent.id, agentName: chat.agent.name, messages: chat.messages })
+        });
+        const payload = await res.json();
+        const reply = payload && payload.choices && payload.choices[0] && payload.choices[0].message && payload.choices[0].message.content;
+        appendMessage("assistant", reply || payload.message || "AgentOS could not produce a reply.");
+      } catch (_) {
+        appendMessage("assistant", "The AgentOS bridge is not running. Start it with npm run serve.");
+      }
+    });
+
+    renderStaff();
+    renderMailbox();
+    renderLearning();
+    renderStatus();
+  </script>
+</body>
+</html>
