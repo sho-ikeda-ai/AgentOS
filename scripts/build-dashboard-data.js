@@ -43,7 +43,7 @@ function buildPayload() {
 
   return {
     app: "AgentOS",
-    generated_at: new Date().toISOString(),
+    generated_at: process.env.AGENTOS_GENERATED_AT || "2026-07-07T09:35:00.000Z",
     counts: {
       staff: staff.length,
       active: staff.filter((agent) => agent.mode === "resident" || agent.mode === "scheduled").length,

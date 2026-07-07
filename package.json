@@ -3,6 +3,7 @@
   "version": "0.1.0-dev",
   "private": true,
   "description": "AgentOS: a local-first dashboard and delegation harness for personal AI agent teams.",
+  "license": "MIT",
   "type": "commonjs",
   "scripts": {
     "build:data": "node scripts/build-dashboard-data.js",

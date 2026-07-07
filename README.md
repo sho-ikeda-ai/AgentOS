@@ -62,4 +62,8 @@ AgentOS blocks dangerous delegated requests before spawning a child agent. The d
 
 ## Release Status
 
-This is a developer-preview scaffold. A public license has not been selected yet; choose one before publishing a repository for third-party use.
+This is a developer-preview scaffold.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
