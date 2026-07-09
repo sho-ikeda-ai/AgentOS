@@ -27,6 +27,14 @@ Open:
 http://127.0.0.1:8643/
 ```
 
+For a phone-friendly public demo of the classic AgentOS office layout, open:
+
+```text
+http://127.0.0.1:8643/classic.html
+```
+
+On GitHub Pages, the repository root redirects to `dashboard/classic.html`.
+
 By default, chat runs in demo mode. To enable local Codex delegation, set:
 
 ```powershell
