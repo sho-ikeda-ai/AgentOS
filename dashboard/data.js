@@ -1,6 +1,6 @@
 window.AGENTOS_DATA = {
   "app": "AgentOS",
-  "generated_at": "2026-07-07T09:41:48.652Z",
+  "generated_at": "2026-07-07T09:35:00.000Z",
   "counts": {
     "staff": 5,
     "active": 2,

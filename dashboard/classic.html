@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>AgentOS Classic Demo</title>
+  <style>
+    :root {
+      --bg: #f7f7f4;
+      --panel: #ffffff;
+      --panel-sub: #fbfbf8;
+      --line: #deded7;
+      --line-soft: #ecebe5;
+      --text: #171717;
+      --muted: #6f6f68;
+      --soft: #f1f1ec;
+      --accent: #10a37f;
+      --dark: #111111;
+      --warn: #b45309;
+      --danger: #b42318;
+      --shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+    button { font: inherit; }
+    .page {
+      height: 100%;
+      display: grid;
+      grid-template-rows: 46px minmax(0, 1fr);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(250,250,247,.94);
+      backdrop-filter: blur(14px);
+    }
+    .mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--dark);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      flex: none;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+    .header-note {
+      color: var(--muted);
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .spacer { flex: 1; }
+    .pill {
+      min-height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    main {
+      min-height: 0;
+      padding: 12px 14px 14px;
+      display: grid;
+      grid-template-rows: 148px 148px minmax(0, 1fr);
+      gap: 12px;
+    }
+    .rail {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.78);
+      box-shadow: var(--shadow);
+      padding: 10px;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 8px;
+    }
+    .rail-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 0 2px;
+    }
+    .rail-head h1,
+    .rail-head h2 {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .rail-head span {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .agent-strip,
+    .project-strip {
+      min-width: 0;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0 2px 4px;
+      scrollbar-width: thin;
+      scroll-snap-type: x proximity;
+    }
+    .agent-card {
+      flex: 0 0 288px;
+      height: 104px;
+      scroll-snap-align: start;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 10px;
+      padding: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.05);
+    }
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 1px solid var(--line-soft);
+      background: radial-gradient(circle at 30% 25%, #fff, #f1f1ec);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--dark);
+      font-weight: 900;
+      font-size: 17px;
+      flex: none;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .agent-main {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      gap: 5px;
+    }
+    .agent-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .agent-title strong {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 16px;
+    }
+    .lock {
+      flex: none;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #fff;
+      padding: 2px 6px;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .agent-type {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1;
+    }
+    .bubble {
+      min-width: 0;
+      align-self: stretch;
+      border: 1px solid var(--line-soft);
+      border-radius: 999px;
+      background: var(--panel-sub);
+      padding: 7px 10px;
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.22;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .projects {
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.78);
+      box-shadow: var(--shadow);
+      padding: 10px;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 8px;
+    }
+    .project-card {
+      flex: 0 0 430px;
+      min-height: 0;
+      height: 100%;
+      scroll-snap-align: start;
+      border: 1px solid rgba(16,163,127,.24);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff, rgba(16,163,127,.035));
+      padding: 12px;
+      display: grid;
+      grid-template-rows: auto auto auto auto minmax(180px, 1fr) auto;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card.needs-review {
+      border-color: rgba(180,83,9,.45);
+      background: linear-gradient(180deg, #fff, rgba(180,83,9,.06));
+    }
+    .project-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .project-head h3 {
+      margin: 0;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 17px;
+    }
+    .state {
+      flex: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 8px;
+      color: var(--muted);
+      background: #fff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .state.needs-review {
+      border-color: rgba(180,83,9,.35);
+      color: var(--warn);
+      background: rgba(180,83,9,.08);
+    }
+    .project-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+      min-height: 34px;
+    }
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .project-mode {
+      border: 1px solid rgba(16,163,127,.28);
+      color: #18794e;
+      background: rgba(16,163,127,.08);
+      border-radius: 999px;
+      padding: 2px 6px;
+      font-weight: 800;
+    }
+    .progress {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--soft);
+      overflow: hidden;
+    }
+    .progress i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--dark);
+    }
+    .orbit {
+      min-height: 0;
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at center, rgba(16,163,127,.18) 0 46px, transparent 47px),
+        radial-gradient(circle at center, transparent 0 120px, rgba(17,17,17,.08) 121px, transparent 122px),
+        #fff;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .orbit-center,
+    .orbit-node {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-soft);
+      background: #fff;
+      box-shadow: 0 3px 18px rgba(0,0,0,.10);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .orbit-center {
+      width: 62px;
+      height: 62px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+    .orbit-node img,
+    .orbit-center img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+    .log-list {
+      max-height: 46px;
+      overflow: auto;
+      display: grid;
+      gap: 4px;
+      font-size: 10px;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+    .log-line {
+      border: 1px solid var(--line-soft);
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: #fff;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .alert {
+      border: 1px solid rgba(180,83,9,.22);
+      background: rgba(180,83,9,.06);
+      color: #92400e;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    @media (max-width: 720px) {
+      body { overflow: auto; }
+      .page { min-height: 100%; height: auto; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .header-note { display: none; }
+      main {
+        height: auto;
+        min-height: calc(100vh - 46px);
+        grid-template-rows: auto auto auto;
+        padding: 10px;
+      }
+      .rail { min-height: 152px; }
+      .agent-card { flex-basis: 286px; }
+      .projects { min-height: 488px; }
+      .project-card { flex-basis: min(396px, calc(100vw - 40px)); }
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <p>AgentOS Classic Demo is a static page and requires JavaScript only to render the demo data.</p>
+  </noscript>
+  <div class="page">
+    <header>
+      <div class="mark">AO</div>
+      <div class="brand">AgentOS</div>
+      <div class="header-note">Classic public demo: agent rows above, project command cards below</div>
+      <div class="spacer"></div>
+      <button class="pill" type="button">Public Demo</button>
+      <a class="pill" href="../README.md" style="text-decoration:none">Docs</a>
+    </header>
+
+    <main>
+      <section class="rail" aria-label="Core Brain Set">
+        <div class="rail-head">
+          <h1>Core Brain Set</h1>
+          <span>Always-on harness abilities required to run AgentOS</span>
+        </div>
+        <div class="agent-strip" id="core"></div>
+      </section>
+
+      <section class="rail" aria-label="Skill Packs">
+        <div class="rail-head">
+          <h2>Skill Packs</h2>
+          <span>Optional agents added like cartridges; drag onto projects</span>
+        </div>
+        <div class="agent-strip" id="skill-packs"></div>
+      </section>
+
+      <section class="projects" aria-label="Projects">
+        <div class="rail-head">
+          <h2>Projects</h2>
+          <span>Sessions accumulate here; scroll horizontally</span>
+        </div>
+        <div class="project-strip" id="projects"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="classic-data.js"></script>
+  <script>
+    const data = window.AGENTOS_CLASSIC || { core: [], skill_packs: [], projects: [] };
+    const agents = new Map([].concat(data.core || [], data.skill_packs || []).map((agent) => [agent.id, agent]));
+
+    function esc(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+    function avatar(agent, small) {
+      const sizeClass = small ? " orbit-node" : "avatar";
+      const label = esc(agent.monogram || String(agent.name || "?").slice(0, 2).toUpperCase());
+      if (agent.avatar) return '<div class="' + sizeClass.trim() + '"><img src="' + esc(agent.avatar) + '" alt="' + esc(agent.name) + '"></div>';
+      return '<div class="' + sizeClass.trim() + '">' + label + '</div>';
+    }
+    function renderAgent(agent) {
+      return [
+        '<article class="agent-card">',
+          avatar(agent, false),
+          '<div class="agent-main">',
+            '<div class="agent-title"><strong>' + esc(agent.name) + '</strong>' + (agent.locked ? '<span class="lock">Locked</span>' : '') + '</div>',
+            '<div class="agent-type">' + esc(agent.type) + '</div>',
+            '<div class="bubble">' + esc(agent.status) + '</div>',
+          '</div>',
+        '</article>'
+      ].join("");
+    }
+    function projectOrbit(project) {
+      const assigned = (project.agents || []).map((id) => agents.get(id)).filter(Boolean).slice(0, 4);
+      const center = agents.get("command-center") || assigned[0] || { name: "AgentOS", monogram: "AO" };
+      const positions = [
+        "left: calc(50% - 26px); top: 14%;",
+        "right: 15%; top: calc(50% - 26px);",
+        "left: calc(50% - 26px); bottom: 14%;",
+        "left: 15%; top: calc(50% - 26px);"
+      ];
+      const nodes = assigned.map((agent, idx) => {
+        const node = avatar(agent, true).replace('class="orbit-node"', 'class="orbit-node" style="' + positions[idx] + '"');
+        return node;
+      }).join("");
+      return '<div class="orbit">' +
+        '<div class="orbit-center">' + (center.avatar ? '<img src="' + esc(center.avatar) + '" alt="' + esc(center.name) + '">' : esc(center.monogram || "AO")) + '</div>' +
+        nodes +
+      '</div>';
+    }
+    function renderProject(project) {
+      const stateClass = project.state === "Needs review" ? "needs-review" : "";
+      const logs = (project.logs || []).map((item) => '<div class="log-line">' + esc(item) + '</div>').join("");
+      return [
+        '<article class="project-card ' + stateClass + '">',
+          '<div class="project-head"><h3>' + esc(project.title) + '</h3><span class="state ' + stateClass + '">' + esc(project.state) + '</span></div>',
+          '<div class="project-subtitle">' + esc(project.subtitle) + '</div>',
+          '<div class="project-meta"><span class="project-mode">' + esc(project.mode) + '</span><span>agents ' + esc((project.agents || []).length) + '</span></div>',
+          '<div class="progress" aria-label="Progress ' + esc(project.progress) + ' percent"><i style="width:' + Math.max(0, Math.min(100, Number(project.progress) || 0)) + '%"></i></div>',
+          project.alert ? '<div class="alert">! ' + esc(project.alert) + '</div>' : '',
+          projectOrbit(project),
+          '<div class="log-list">' + logs + '</div>',
+        '</article>'
+      ].join("");
+    }
+    document.getElementById("core").innerHTML = (data.core || []).map(renderAgent).join("");
+    document.getElementById("skill-packs").innerHTML = (data.skill_packs || []).map(renderAgent).join("");
+    document.getElementById("projects").innerHTML = (data.projects || []).map(renderProject).join("");
+  </script>
+</body>
+</html>

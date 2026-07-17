@@ -5,3 +5,4 @@ coverage/
 tmp/
 dashboard/data.local.js
 dashboard/bridge/*.log
+dashboard/classic-demo-*.png

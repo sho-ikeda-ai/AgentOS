@@ -1,6 +1,6 @@
 # AgentOS Public Release Checklist
 
-- [ ] Choose a public license.
+- [x] Choose a public license: MIT.
 - [ ] Run `npm test`.
 - [ ] Run `npm run audit:public`.
 - [ ] Confirm no private paths are present.
